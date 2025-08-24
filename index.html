@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navyug Service - Corporate Food Catering Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Navyug Service</h2>
+                <span>Corporate Catering Solutions</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#factories">Our Facilities</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Premium Corporate Catering Services</h1>
+            <p>Serving fresh, hygienic meals to corporates across India from our state-of-the-art facilities in Bareilly</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>500+</h3>
+                    <p>Corporate Clients</p>
+                </div>
+                <div class="stat">
+                    <h3>10,000+</h3>
+                    <p>Meals Daily</p>
+                </div>
+                <div class="stat">
+                    <h3>24/7</h3>
+                    <p>Live Monitoring</p>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('contact')">Get Quote</button>
+                <button class="btn-secondary" onclick="scrollToSection('gallery')">
+                    <i class="fas fa-images"></i> View Gallery
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Professional Kitchen">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Corporate Catering Services</h2>
+            <p class="section-subtitle">Comprehensive meal solutions tailored for your corporate needs</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3>Corporate Breakfast</h3>
+                    <p>Fresh, nutritious breakfast options to energize your team for the day ahead</p>
+                    <ul>
+                        <li>Continental & Indian options</li>
+                        <li>Fresh fruits & beverages</li>
+                        <li>Customizable menus</li>
+                        <li>Timely delivery</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Corporate Lunch</h3>
+                    <p>Wholesome, balanced meals prepared with the finest ingredients</p>
+                    <ul>
+                        <li>Multi-cuisine options</li>
+                        <li>Vegetarian & non-vegetarian</li>
+                        <li>Portion control</li>
+                        <li>Hygiene certified</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Corporate Dinner</h3>
+                    <p>Perfect for late-working teams and corporate events</p>
+                    <ul>
+                        <li>Light & healthy options</li>
+                        <li>Event catering</li>
+                        <li>Flexible timing</li>
+                        <li>Premium packaging</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Factory Locations Section -->
+    <section id="factories" class="factories">
+        <div class="container">
+            <h2>Our Manufacturing Facilities</h2>
+            <p class="section-subtitle">State-of-the-art facilities in Bareilly ensuring quality and hygiene</p>
+            
+            <div class="factory-content">
+                <div class="factory-info">
+                    <div class="info-card">
+                        <i class="fas fa-industry"></i>
+                        <h3>Modern Infrastructure</h3>
+                        <p>Fully automated kitchens with latest equipment and technology</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>FSSAI Certified</h3>
+                        <p>All facilities are FSSAI certified with highest hygiene standards</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-truck"></i>
+                        <h3>Efficient Logistics</h3>
+                        <p>Strategic locations for optimal delivery across North India</p>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <h3>Factory Locations in Bareilly</h3>
+                    <div id="map"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>Inside Our Facilities</h2>
+            <p class="section-subtitle">Take a look at our world-class manufacturing facilities</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Commercial Kitchen">
+                    <div class="gallery-overlay">
+                        <h3>Main Production Kitchen</h3>
+                        <p>State-of-the-art commercial cooking facilities</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fresh Ingredients">
+                    <div class="gallery-overlay">
+                        <h3>Fresh Ingredients</h3>
+                        <p>Premium quality vegetables and spices</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Food Preparation">
+                    <div class="gallery-overlay">
+                        <h3>Food Preparation</h3>
+                        <p>Expert chefs preparing delicious meals</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Delicious Meals">
+                    <div class="gallery-overlay">
+                        <h3>Corporate Meals</h3>
+                        <p>Variety of cuisines for corporate clients</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Healthy Food">
+                    <div class="gallery-overlay">
+                        <h3>Healthy Options</h3>
+                        <p>Nutritious and balanced meal choices</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Food Packaging">
+                    <div class="gallery-overlay">
+                        <h3>Hygienic Packaging</h3>
+                        <p>Safe and eco-friendly food packaging</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p class="section-subtitle">Ready to partner with us? Let's discuss your corporate catering needs</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Head Office</h3>
+                            <p>Bareilly, Uttar Pradesh, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 XXXXX XXXXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@navyugservice.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Business Hours</h3>
+                            <p>24/7 Operations<br>Support: 9 AM - 6 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form action="https://formspree.io/f/movnadpg" method="POST" class="contact-form" id="contactForm">
+                    <!-- Hidden field to set email subject -->
+                    <input type="hidden" name="_subject" value="New Corporate Catering Inquiry - Navyug Service">
+                    <!-- Redirect after successful submission -->
+                    <input type="hidden" name="_next" value="thank-you.html">
+                    <!-- Honeypot field for spam protection -->
+                    <input type="text" name="_gotcha" style="display:none">
+                    <div class="form-group">
+                        <label for="companyName">Company Name *</label>
+                        <input type="text" id="companyName" name="companyName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactPerson">Contact Person *</label>
+                            <input type="text" id="contactPerson" name="contactPerson" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employeeCount">Number of Employees</label>
+                            <select id="employeeCount" name="employeeCount">
+                                <option value="">Select Range</option>
+                                <option value="1-50">1-50</option>
+                                <option value="51-200">51-200</option>
+                                <option value="201-500">201-500</option>
+                                <option value="500+">500+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceType">Service Required</label>
+                            <select id="serviceType" name="serviceType">
+                                <option value="">Select Service</option>
+                                <option value="breakfast">Breakfast Only</option>
+                                <option value="lunch">Lunch Only</option>
+                                <option value="dinner">Dinner Only</option>
+                                <option value="breakfast-lunch">Breakfast & Lunch</option>
+                                <option value="lunch-dinner">Lunch & Dinner</option>
+                                <option value="all-meals">All Meals</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Additional Requirements</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us about your specific requirements, dietary preferences, delivery schedule, etc."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Inquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Navyug Service</h3>
+                    <p>Your trusted partner for corporate catering solutions. Quality, hygiene, and reliability - delivered fresh every day.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Corporate Breakfast</a></li>
+                        <li><a href="#services">Corporate Lunch</a></li>
+                        <li><a href="#services">Corporate Dinner</a></li>
+                        <li><a href="#services">Event Catering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#factories">Our Facilities</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Certifications</h4>
+                    <ul>
+                        <li>FSSAI Certified</li>
+                        <li>ISO 22000:2018</li>
+                        <li>HACCP Compliant</li>
+                        <li>Organic Certified</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Navyug Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
